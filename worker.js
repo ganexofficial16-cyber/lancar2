@@ -63,7 +63,7 @@ async function chat({ request, env }) {
     const data = await r.json();
     if (!r.ok) {
       console.error('Gemini', r.status, data.error?.message);
-      return json(502, { error: `Gemini menolak (kode ${r.status})` });
+            return json(502, { error: `Gemini menolak (kode ${r.status}): ${data.error?.message}` });
     }
     const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
     if (!text) return json(502, { error: 'Gemini tidak memberi jawaban' });
