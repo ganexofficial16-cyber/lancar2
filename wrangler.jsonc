@@ -2,5 +2,6 @@
   "name": "lancar",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "keep_vars": true
+  "keep_vars": true,
+  "placement": { "region": "aws:us-east-1" }
 }
